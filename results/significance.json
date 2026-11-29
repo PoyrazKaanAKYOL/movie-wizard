@@ -1,0 +1,56 @@
+{
+  "split": {
+    "train_ratings": 80896,
+    "test_ratings": 19940,
+    "test_liked_ratings": 9232
+  },
+  "chosen_hyperparameters": {
+    "item_knn_k": 50,
+    "puresvd_factors": 20
+  },
+  "significance_experiment1": {
+    "Item-kNN CF vs Popularity, nDCG@10": {
+      "mean_diff": 0.005319886925288867,
+      "relative_improvement_pct": 7.1685038597094035,
+      "wilcoxon_p": 0.3306756254878521,
+      "n_users": 591
+    },
+    "Item-kNN CF vs Popularity, Recall@10": {
+      "mean_diff": 0.014590840338009729,
+      "relative_improvement_pct": 28.721594108140486,
+      "wilcoxon_p": 0.030280783777731923,
+      "n_users": 591
+    },
+    "PureSVD CF vs Popularity, nDCG@10": {
+      "mean_diff": 0.015361581625092796,
+      "relative_improvement_pct": 20.699604844465576,
+      "wilcoxon_p": 0.007328855971383665,
+      "n_users": 591
+    },
+    "PureSVD CF vs Popularity, Recall@10": {
+      "mean_diff": 0.022480309473063065,
+      "relative_improvement_pct": 44.25175720885011,
+      "wilcoxon_p": 0.00028027155884302027,
+      "n_users": 591
+    }
+  },
+  "experiment2": {
+    "Wizard vs Popularity+filter nDCG@10 wilcoxon_p": 0.00026413244995951245,
+    "Wizard vs PureSVD nDCG@10 wilcoxon_p": 1.725460541989386e-58,
+    "n_requests": 591,
+    "parser_accuracy_on_generated": 1.0
+  },
+  "parser_accuracy_development": 1.0,
+  "parser_accuracy_unseen": 0.375,
+  "demo_user": 476,
+  "demo_user_top_rated": [
+    "Dances with Wolves (1990)",
+    "Aladdin (1992)",
+    "Shawshank Redemption, The (1994)",
+    "Beauty and the Beast (1991)",
+    "Fugitive, The (1993)",
+    "Forrest Gump (1994)",
+    "Little Women (1994)",
+    "Pinocchio (1940)"
+  ]
+}

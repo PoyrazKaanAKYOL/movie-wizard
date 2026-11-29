@@ -1,0 +1,100 @@
+                model  nDCG@10  Recall@10  Precision@10  Coverage  Users evaluated   nDCG@10 95% CI
+Popularity (baseline)   0.0742     0.0508        0.0563    0.0101              591 [0.0630, 0.0856]
+          Item-kNN CF   0.0795     0.0654        0.0624    0.0497              591 [0.0689, 0.0900]
+           PureSVD CF   0.0896     0.0733        0.0699    0.0547              591 [0.0780, 0.1005]
+                                  system  nDCG@10  Recall@10  Constraint satisfaction@10
+                   Popularity (baseline)   0.0277     0.0409                      0.1076
+                              PureSVD CF   0.0420     0.0672                      0.1291
+             Popularity + request filter   0.2602     0.3693                      1.0000
+Movie Wizard (PureSVD + request re-rank)   0.2863     0.4099                      0.9983
+{
+  "split": {
+    "train_ratings": 80896,
+    "test_ratings": 19940,
+    "test_liked_ratings": 9232
+  },
+  "chosen_hyperparameters": {
+    "item_knn_k": 50,
+    "puresvd_factors": 20
+  },
+  "significance_experiment1": {
+    "Item-kNN CF vs Popularity, nDCG@10": {
+      "mean_diff": 0.005319886925288867,
+      "relative_improvement_pct": 7.1685038597094035,
+      "wilcoxon_p": 0.3306756254878521,
+      "n_users": 591
+    },
+    "Item-kNN CF vs Popularity, Recall@10": {
+      "mean_diff": 0.014590840338009729,
+      "relative_improvement_pct": 28.721594108140486,
+      "wilcoxon_p": 0.030280783777731923,
+      "n_users": 591
+    },
+    "PureSVD CF vs Popularity, nDCG@10": {
+      "mean_diff": 0.015361581625092796,
+      "relative_improvement_pct": 20.699604844465576,
+      "wilcoxon_p": 0.007328855971383665,
+      "n_users": 591
+    },
+    "PureSVD CF vs Popularity, Recall@10": {
+      "mean_diff": 0.022480309473063065,
+      "relative_improvement_pct": 44.25175720885011,
+      "wilcoxon_p": 0.00028027155884302027,
+      "n_users": 591
+    }
+  },
+  "experiment2": {
+    "Wizard vs Popularity+filter nDCG@10 wilcoxon_p": 0.00026413244995951245,
+    "Wizard vs PureSVD nDCG@10 wilcoxon_p": 1.725460541989386e-58,
+    "n_requests": 591,
+    "parser_accuracy_on_generated": 1.0
+  },
+  "parser_accuracy_development": 1.0,
+  "parser_accuracy_unseen": 0.375,
+  "demo_user": 476,
+  "demo_user_top_rated": [
+    "Dances with Wolves (1990)",
+    "Aladdin (1992)",
+    "Shawshank Redemption, The (1994)",
+    "Beauty and the Beast (1991)",
+    "Fugitive, The (1993)",
+    "Forrest Gump (1994)",
+    "Little Women (1994)",
+    "Pinocchio (1940)"
+  ]
+}
+                                              request  all_correct                            parsed
+                             Anything except comedies            1    {"exclude_genres": ["Comedy"]}
+                               A movie like Inception            0                                {}
+                              A spooky film from 2012            0                                {}
+                   Give me a gripping courtroom drama            1     {"include_genres": ["Drama"]}
+      Something with zombies, made in the last decade            0                                {}
+                                  A sixties spy movie            0                                {}
+Not in the mood for anything violent, maybe a cartoon            1 {"include_genres": ["Animation"]}
+                         A Pixar-style movie for kids            0  {"include_genres": ["Children"]}
+                                               request  rank                                                   title                                              genres  final_score
+                               (no request - plain CF)     1                       Ace Ventura: Pet Detective (1994)                                              Comedy          NaN
+                               (no request - plain CF)     2                                       Braveheart (1995)                                    Action|Drama|War          NaN
+                               (no request - plain CF)     3                                         Outbreak (1995)                        Action|Drama|Sci-Fi|Thriller          NaN
+                               (no request - plain CF)     4                                         Stargate (1994)                             Action|Adventure|Sci-Fi          NaN
+                               (no request - plain CF)     5                                        Mask, The (1994)                         Action|Comedy|Crime|Fantasy          NaN
+          Something dark and mind-bending from the 90s     1                        Silence of the Lambs, The (1991)                               Crime|Horror|Thriller        0.624
+          Something dark and mind-bending from the 90s     2                              Usual Suspects, The (1995)                              Crime|Mystery|Thriller        0.581
+          Something dark and mind-bending from the 90s     3                                         Outbreak (1995)                        Action|Drama|Sci-Fi|Thriller        0.572
+          Something dark and mind-bending from the 90s     4                             Seven (a.k.a. Se7en) (1995)                                    Mystery|Thriller        0.546
+          Something dark and mind-bending from the 90s     5                                       Braveheart (1995)                                    Action|Drama|War        0.540
+A funny animated movie for family night, nothing scary     1                                     Finding Nemo (2003)                 Adventure|Animation|Children|Comedy        1.000
+A funny animated movie for family night, nothing scary     2                               Lady and the Tramp (1955)                   Animation|Children|Comedy|Romance        0.967
+A funny animated movie for family night, nothing scary     3                        Emperor's New Groove, The (2000)         Adventure|Animation|Children|Comedy|Fantasy        0.932
+A funny animated movie for family night, nothing scary     4                                          Shrek 2 (2004) Adventure|Animation|Children|Comedy|Musical|Romance        0.895
+A funny animated movie for family night, nothing scary     5                                             Cars (2006)                           Animation|Children|Comedy        0.887
+      A crime thriller from the 1970s, not too popular     1                                      Taxi Driver (1976)                                Crime|Drama|Thriller        0.799
+      A crime thriller from the 1970s, not too popular     2                                  Murder by Death (1976)                       Comedy|Crime|Mystery|Thriller        0.699
+      A crime thriller from the 1970s, not too popular     3 American Friend, The (Amerikanische Freund, Der) (1977)                        Crime|Drama|Mystery|Thriller        0.694
+      A crime thriller from the 1970s, not too popular     4                     Seven-Per-Cent Solution, The (1976)       Adventure|Comedy|Crime|Drama|Mystery|Thriller        0.692
+      A crime thriller from the 1970s, not too popular     5                                      Performance (1970)                                Crime|Drama|Thriller        0.692
+                     A romantic comedy but no musicals     1                                         Clueless (1995)                                      Comedy|Romance        1.000
+                     A romantic comedy but no musicals     2                                      Nine Months (1995)                                      Comedy|Romance        0.777
+                     A romantic comedy but no musicals     3                            Three Musketeers, The (1993)                     Action|Adventure|Comedy|Romance        0.744
+                     A romantic comedy but no musicals     4                                 Don Juan DeMarco (1995)                                Comedy|Drama|Romance        0.729
+                     A romantic comedy but no musicals     5                                       Milk Money (1994)                                      Comedy|Romance        0.682

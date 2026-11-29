@@ -1,0 +1,77 @@
+{
+  "raw": {
+    "ratings_rows": 100836,
+    "movies_rows": 9742,
+    "tags_rows": 3683,
+    "links_rows": 9742,
+    "users": 610,
+    "rated_movies": 9724
+  },
+  "missing_values": {
+    "ratings": {
+      "userId": 0,
+      "movieId": 0,
+      "rating": 0,
+      "timestamp": 0
+    },
+    "movies": {
+      "movieId": 0,
+      "title": 0,
+      "genres": 0
+    },
+    "tags": {
+      "userId": 0,
+      "movieId": 0,
+      "tag": 0,
+      "timestamp": 0
+    },
+    "links": {
+      "movieId": 0,
+      "imdbId": 0,
+      "tmdbId": 8
+    }
+  },
+  "ratings_duplicate_user_movie_removed": 0,
+  "ratings_out_of_range_removed": 0,
+  "movies_without_year": 13,
+  "movies_no_genre_label": 34,
+  "movies_duplicate_id_removed": 0,
+  "movies_duplicate_titles_flagged": 10,
+  "movies_never_rated": 18,
+  "tags_unique_raw": 1589,
+  "tags_removed_empty_or_duplicate": 0,
+  "tags_removed_non_descriptive": 131,
+  "tags_unique_after_normalisation": 1474,
+  "genres": [
+    "Action",
+    "Adventure",
+    "Animation",
+    "Children",
+    "Comedy",
+    "Crime",
+    "Documentary",
+    "Drama",
+    "Fantasy",
+    "Film-Noir",
+    "Horror",
+    "IMAX",
+    "Musical",
+    "Mystery",
+    "Romance",
+    "Sci-Fi",
+    "Thriller",
+    "Unknown",
+    "War",
+    "Western"
+  ],
+  "clean": {
+    "ratings_rows": 100836,
+    "movies_rows": 9742,
+    "tags_rows": 3552,
+    "users": 610,
+    "rated_movies": 9724,
+    "sparsity": 0.9830003169443864,
+    "date_min": "1996-03-29",
+    "date_max": "2018-09-24"
+  }
+}
