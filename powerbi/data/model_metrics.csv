@@ -1,0 +1,33 @@
+experiment,system,metric,value,system_order
+Exp 1 - Offline top-10,Popularity (baseline),nDCG@10,0.0742119559311298,1
+Exp 1 - Offline top-10,Popularity (baseline),Recall@10,0.0508009419082845,1
+Exp 1 - Offline top-10,Popularity (baseline),Precision@10,0.0563451776649746,1
+Exp 1 - Offline top-10,Popularity (baseline),Coverage,0.0100595360295627,1
+Exp 1 - Offline top-10,Item-kNN CF,nDCG@10,0.0795318428564187,2
+Exp 1 - Offline top-10,Item-kNN CF,Recall@10,0.0653917822462943,2
+Exp 1 - Offline top-10,Item-kNN CF,Precision@10,0.0624365482233502,2
+Exp 1 - Offline top-10,Item-kNN CF,Coverage,0.0496817901868199,2
+Exp 1 - Offline top-10,PureSVD CF,nDCG@10,0.0895735375562226,3
+Exp 1 - Offline top-10,PureSVD CF,Recall@10,0.0732812513813476,3
+Exp 1 - Offline top-10,PureSVD CF,Precision@10,0.0698815566835871,3
+Exp 1 - Offline top-10,PureSVD CF,Coverage,0.0547115582016013,3
+Exp 2 - Simulated requests,Popularity (baseline),nDCG@10,0.0277370174387725,1
+Exp 2 - Simulated requests,Popularity (baseline),Recall@10,0.0408584553349846,1
+Exp 2 - Simulated requests,Popularity (baseline),Constraint satisfaction@10,0.1076142131979695,1
+Exp 2 - Simulated requests,PureSVD CF,nDCG@10,0.0420399525289352,3
+Exp 2 - Simulated requests,PureSVD CF,Recall@10,0.0671707935518028,3
+Exp 2 - Simulated requests,PureSVD CF,Constraint satisfaction@10,0.1291032148900169,3
+Exp 2 - Simulated requests,Popularity + request filter,nDCG@10,0.260168689004098,4
+Exp 2 - Simulated requests,Popularity + request filter,Recall@10,0.3693183352264076,4
+Exp 2 - Simulated requests,Popularity + request filter,Constraint satisfaction@10,1.0,4
+Exp 2 - Simulated requests,Movie Wizard (PureSVD + request re-rank),nDCG@10,0.2862769154827343,5
+Exp 2 - Simulated requests,Movie Wizard (PureSVD + request re-rank),Recall@10,0.4099001592283169,5
+Exp 2 - Simulated requests,Movie Wizard (PureSVD + request re-rank),Constraint satisfaction@10,0.9983079526226736,5
+Validation tuning,Item-kNN CF (k=20),nDCG@10,0.0928458036513964,9
+Validation tuning,Item-kNN CF (k=50),nDCG@10,0.0940816316391347,9
+Validation tuning,Item-kNN CF (k=100),nDCG@10,0.0854185900516251,9
+Validation tuning,Item-kNN CF (k=200),nDCG@10,0.0826671537140783,9
+Validation tuning,PureSVD CF (factors=10),nDCG@10,0.0996802158124628,9
+Validation tuning,PureSVD CF (factors=20),nDCG@10,0.104362154566576,9
+Validation tuning,PureSVD CF (factors=50),nDCG@10,0.096802819679964,9
+Validation tuning,PureSVD CF (factors=100),nDCG@10,0.0823380534879017,9

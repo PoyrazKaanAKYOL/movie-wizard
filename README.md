@@ -35,10 +35,16 @@ movie-wizard/
 │   ├── recommenders.py      popularity, Item-kNN and PureSVD models + metrics
 │   ├── wizard.py            request parser and hybrid re-ranker
 │   ├── evaluate.py          experiments, significance tests, demo
+│   ├── powerbi_export.py    star-schema CSV export for the Power BI dashboard
 │   └── run_all.py           runs the whole pipeline
 ├── notebooks/
 │   └── Movie_Wizard_Analysis.ipynb   full analysis with outputs
-├── figures/                 13 charts (PNG)
+├── powerbi/
+│   ├── data/                9 CSV tables (fact, dimensions, results)
+│   ├── PowerQuery.m         typed import scripts
+│   ├── measures.dax         DAX measures
+│   └── README.md            data model and relationships
+├── figures/                 14 charts (PNG)
 ├── results/                 metrics tables (CSV / JSON)
 └── requirements.txt
 ```
@@ -60,6 +66,12 @@ Or open `notebooks/Movie_Wizard_Analysis.ipynb` and run all cells.
 3. **Evaluation protocol.** Per-user temporal split: each user's latest 20% of ratings form the test set. A test movie counts as relevant if it was rated 4.0 or higher. Hyper-parameters are tuned on a validation split carved from the training data only.
 4. **Models.** Popularity baseline (most-rated unseen movies), Item-kNN CF (cosine, k = 50), and PureSVD CF (20 factors).
 5. **Movie Wizard.** A rule-based parser (keyword lexicon and regular expressions) extracts included and excluded genres, a time period, mood words, tags and a popularity preference. Hard constraints filter the catalogue (strict first, then relaxed), and soft preferences re-rank the PureSVD list: `final = 0.5 * taste + 0.5 * request_match`.
+
+## Power BI dashboard
+
+A four-page Power BI dashboard (Dataset Overview, Popularity & Long Tail, Model Results, Movie Wizard Demo) is built on the star schema in `powerbi/data/`. See `powerbi/README.md`.
+
+Public view: [ADD POWER BI PUBLIC LINK HERE]
 
 ## Results
 

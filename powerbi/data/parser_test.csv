@@ -1,0 +1,29 @@
+set,request,genres_in,genres_out,period,all_correct,parsed
+development,"A funny animated movie for family night, nothing scary",1,1,1,1,"{""include_genres"": [""Animation"", ""Children"", ""Comedy""], ""exclude_genres"": [""Horror""]}"
+development,Something dark and mind-bending from the 90s,1,1,1,1,"{""boost_genres"": [""Sci-Fi"", ""Mystery"", ""Thriller"", ""Crime"", ""Drama""], ""boost_tags"": [""mindfuck"", ""twist ending"", ""psychology"", ""surreal"", ""dark"", ""dark comedy"", ""atmospheric""], ""year_min"": 1990, ""year_max"": 1999}"
+development,I want a romantic comedy but no musicals,1,1,1,1,"{""include_genres"": [""Romance"", ""Comedy""], ""exclude_genres"": [""Musical""]}"
+development,A classic western,1,1,1,1,"{""include_genres"": [""Western""], ""year_max"": 1979}"
+development,A recent sci-fi hidden gem with a twist,1,1,1,1,"{""include_genres"": [""Sci-Fi""], ""boost_genres"": [""Mystery"", ""Thriller""], ""boost_tags"": [""twist ending"", ""plot twist""], ""year_min"": 2010, ""prefer_hidden_gems"": true}"
+development,feel-good movie made after 2005,1,1,1,1,"{""boost_genres"": [""Comedy"", ""Romance"", ""Children""], ""boost_tags"": [""feel-good"", ""heartwarming"", ""funny""], ""year_min"": 2005}"
+development,"a crime thriller from the 1970s, not too popular",1,1,1,1,"{""include_genres"": [""Thriller"", ""Crime""], ""year_min"": 1970, ""year_max"": 1979, ""prefer_hidden_gems"": true}"
+development,An underrated 80s horror,1,1,1,1,"{""include_genres"": [""Horror""], ""year_min"": 1980, ""year_max"": 1989, ""prefer_hidden_gems"": true}"
+development,A war drama,1,1,1,1,"{""include_genres"": [""Drama"", ""War""]}"
+development,Space adventure with aliens,1,1,1,1,"{""include_genres"": [""Adventure"", ""Sci-Fi""]}"
+development,"A detective mystery, no romance please",1,1,1,1,"{""include_genres"": [""Mystery""], ""exclude_genres"": [""Romance""]}"
+development,A documentary made before 2000,1,1,1,1,"{""include_genres"": [""Documentary""], ""year_max"": 2000}"
+development,"Something scary but not gory, from the 2000s",1,1,1,1,"{""include_genres"": [""Horror""], ""year_min"": 2000, ""year_max"": 2009}"
+development,A heist movie,1,1,1,1,"{""include_genres"": [""Crime""]}"
+development,Kids movie with singing,1,1,1,1,"{""include_genres"": [""Musical"", ""Children""]}"
+development,A film noir,1,1,1,1,"{""include_genres"": [""Film-Noir""]}"
+development,Action but without war,1,1,1,1,"{""include_genres"": [""Action""], ""exclude_genres"": [""War""]}"
+development,A love story that will make me cry,1,1,1,1,"{""include_genres"": [""Romance""], ""boost_genres"": [""Drama"", ""Romance""], ""boost_tags"": [""sad"", ""tearjerker"", ""emotional""]}"
+development,An old fantasy movie with dragons,1,1,1,1,"{""include_genres"": [""Fantasy""], ""year_max"": 1979}"
+development,A modern superhero movie,1,1,1,1,"{""boost_genres"": [""Action""], ""boost_tags"": [""superhero"", ""marvel"", ""comic book""], ""year_min"": 2010}"
+unseen,Anything except comedies,1,1,1,1,"{""exclude_genres"": [""Comedy""]}"
+unseen,A movie like Inception,0,1,1,0,{}
+unseen,A spooky film from 2012,0,1,0,0,{}
+unseen,Give me a gripping courtroom drama,1,1,1,1,"{""include_genres"": [""Drama""]}"
+unseen,"Something with zombies, made in the last decade",0,1,0,0,{}
+unseen,A sixties spy movie,0,1,0,0,{}
+unseen,"Not in the mood for anything violent, maybe a cartoon",1,1,1,1,"{""include_genres"": [""Animation""]}"
+unseen,A Pixar-style movie for kids,0,1,1,0,"{""include_genres"": [""Children""]}"

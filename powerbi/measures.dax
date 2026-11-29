@@ -1,0 +1,78 @@
+// =====================================================================
+// Movie Wizard - DAX measures for the Power BI dashboard
+// Create a table called _Measures (Home > Enter data > OK) and add each
+// measure below with "New measure". The name is the part before "=".
+// =====================================================================
+
+// ---------- Dataset KPIs (page 1) -----------------------------------
+Total Ratings = COUNTROWS ( fact_ratings )
+
+Users = DISTINCTCOUNT ( fact_ratings[userId] )
+
+Movies Rated = DISTINCTCOUNT ( fact_ratings[movieId] )
+
+Movies in Catalogue = COUNTROWS ( dim_movies )
+
+Average Rating = AVERAGE ( fact_ratings[rating] )
+
+Liked Share = DIVIDE ( SUM ( fact_ratings[liked] ), [Total Ratings] )
+
+Ratings per User = DIVIDE ( [Total Ratings], [Users] )
+
+Sparsity = 1 - DIVIDE ( [Total Ratings], [Users] * [Movies Rated] )
+
+// share of all ratings that go to the 10% most-rated movies (long tail)
+Top 10% Movies Share =
+VAR RatedMovies =
+    FILTER ( VALUES ( dim_movies[movieId] ), [Total Ratings] > 0 )
+VAR N = ROUNDUP ( COUNTROWS ( RatedMovies ) * 0.10, 0 )
+VAR TopMovies = TOPN ( N, RatedMovies, [Total Ratings], DESC )
+RETURN
+    DIVIDE ( CALCULATE ( [Total Ratings], KEEPFILTERS ( TopMovies ) ), [Total Ratings] )
+
+Movies with One Rating =
+COUNTROWS ( FILTER ( VALUES ( dim_movies[movieId] ), [Total Ratings] = 1 ) )
+
+Movies with Tags = DISTINCTCOUNT ( movie_tags[movieId] )
+
+// ---------- Model results (page 2) ----------------------------------
+Metric Value = SUM ( model_metrics[value] )
+
+nDCG@10 =
+CALCULATE ( [Metric Value], model_metrics[metric] = "nDCG@10" )
+
+Recall@10 =
+CALCULATE ( [Metric Value], model_metrics[metric] = "Recall@10" )
+
+Constraint Satisfaction@10 =
+CALCULATE ( [Metric Value], model_metrics[metric] = "Constraint satisfaction@10" )
+
+PureSVD nDCG Lift vs Popularity =
+VAR Svd =
+    CALCULATE ( [nDCG@10], model_metrics[experiment] = "Exp 1 - Offline top-10",
+                model_metrics[system] = "PureSVD CF" )
+VAR Pop =
+    CALCULATE ( [nDCG@10], model_metrics[experiment] = "Exp 1 - Offline top-10",
+                model_metrics[system] = "Popularity (baseline)" )
+RETURN DIVIDE ( Svd - Pop, Pop )
+
+PureSVD Recall Lift vs Popularity =
+VAR Svd =
+    CALCULATE ( [Recall@10], model_metrics[experiment] = "Exp 1 - Offline top-10",
+                model_metrics[system] = "PureSVD CF" )
+VAR Pop =
+    CALCULATE ( [Recall@10], model_metrics[experiment] = "Exp 1 - Offline top-10",
+                model_metrics[system] = "Popularity (baseline)" )
+RETURN DIVIDE ( Svd - Pop, Pop )
+
+Wizard nDCG@10 =
+CALCULATE ( [nDCG@10], model_metrics[system] = "Movie Wizard (PureSVD + request re-rank)" )
+
+// ---------- Prototype (page 3) --------------------------------------
+Parser Accuracy = AVERAGE ( parser_test[all_correct] )
+
+Parser Accuracy Development =
+CALCULATE ( [Parser Accuracy], parser_test[set] = "development" )
+
+Parser Accuracy Unseen =
+CALCULATE ( [Parser Accuracy], parser_test[set] = "unseen" )
