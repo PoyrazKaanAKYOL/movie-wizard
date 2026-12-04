@@ -18,7 +18,7 @@ This repository is a light, fully reproducible prototype of the Movie Wizard ide
 | `tags.csv` | 3,683 | free-text tags applied by users |
 | `links.csv` | 9,742 | IMDb and TMDb ids |
 
-610 users, March 1996 to September 2018. The raw files are in `data/raw/` together with the GroupLens README and licence. The files were checked against the SHA-256 hashes of the official release.
+610 users, March 1996 to September 2018. The raw files are in `data/raw/` together with the GroupLens README and licence. Row counts match the GroupLens documentation exactly (100,836 ratings, 3,683 tags, 9,742 movies, 610 users).
 
 > F. Maxwell Harper and Joseph A. Konstan. 2015. The MovieLens Datasets: History and Context. *ACM TiiS* 5(4): 19:1-19:19. https://doi.org/10.1145/2827872
 
@@ -36,6 +36,7 @@ movie-wizard/
 │   ├── wizard.py            request parser and hybrid re-ranker
 │   ├── evaluate.py          experiments, significance tests, demo
 │   ├── powerbi_export.py    star-schema CSV export for the Power BI dashboard
+│   ├── scale_check.py       Experiment 1 repeated on MovieLens 1M
 │   └── run_all.py           runs the whole pipeline
 ├── notebooks/
 │   └── Movie_Wizard_Analysis.ipynb   full analysis with outputs
@@ -44,7 +45,7 @@ movie-wizard/
 │   ├── PowerQuery.m         typed import scripts
 │   ├── measures.dax         DAX measures
 │   └── README.md            data model and relationships
-├── figures/                 14 charts (PNG)
+├── figures/                 15 charts (PNG)
 ├── results/                 metrics tables (CSV / JSON)
 └── requirements.txt
 ```
@@ -100,9 +101,19 @@ Movie Wizard vs Popularity + filter: Wilcoxon p = 0.0003.
 
 **Parser check.** All 20 development requests were parsed correctly. Of 8 unseen phrasings, written after the parser was frozen, 3 were parsed correctly (37.5%).
 
+**Scalability check: MovieLens 1M (1,000,209 ratings, 6,040 users)**
+
+The same Experiment 1 code was run on MovieLens 1M (`src/scale_check.py`). MovieLens 1M may not be redistributed, so it is not in this repository: download `ml-1m.zip` from <https://grouplens.org/datasets/movielens/1m/> and unzip it to `data/raw/ml-1m/`.
+
+| Model | nDCG@10 | Recall@10 | p vs popularity (nDCG) |
+|---|---|---|---|
+| Popularity (baseline) | 0.0897 | 0.0468 | - |
+| Item-kNN CF (k = 100) | 0.1126 | 0.0763 | < 0.001 |
+| PureSVD CF (20 factors) | 0.1065 | 0.0767 | < 0.001 |
+
 ## Limitations
 
-* ml-latest-small is a *development* dataset and small. The full project plans MovieLens 32M and Tag Genome.
+* ml-latest-small is a *development* dataset and small; MovieLens 1M was used only for the scalability check. The full project plans MovieLens 32M and Tag Genome.
 * Runtime and plot overviews (TMDb) are not used, so time-of-viewing requests cannot be handled yet.
 * The parser is rule-based and brittle on new phrasings. The full project replaces it with an LLM.
 * No user study was run. All results are offline.

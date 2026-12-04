@@ -1,0 +1,22 @@
+[
+  {
+    "dataset": "ml-latest-small",
+    "ratings": 100836,
+    "users": 610,
+    "movies": 9724,
+    "sparsity": 0.9830003169443864,
+    "sparse_matrix_MB": 1.0,
+    "dense_matrix_MB": 47.5,
+    "total_seconds": 43.9
+  },
+  {
+    "dataset": "ml-1m",
+    "ratings": 1000209,
+    "users": 6040,
+    "movies": 3706,
+    "sparsity": 0.9553163743776871,
+    "sparse_matrix_MB": 9.7,
+    "dense_matrix_MB": 187.6,
+    "total_seconds": 39.2
+  }
+]
