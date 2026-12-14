@@ -45,7 +45,7 @@ movie-wizard/
 │   ├── PowerQuery.m         typed import scripts
 │   ├── measures.dax         DAX measures
 │   └── README.md            data model and relationships
-├── figures/                 15 charts (PNG)
+├── figures/                 15 charts (PNG) + powerbi/ dashboard screenshots
 ├── results/                 metrics tables (CSV / JSON)
 └── requirements.txt
 ```

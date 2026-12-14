@@ -15,6 +15,6 @@ The `data/` folder is a star-schema export of the cleaned MovieLens data and eve
 
 * `PowerQuery.m`: import scripts with fixed data types. The `en-US` culture makes decimals parse correctly on any regional setting.
 * `measures.dax`: all DAX measures used in the report.
-* `Movie_Wizard_Dashboard.pbix`: the dashboard file (added after it is built in Power BI Desktop).
+* `Movie_Wizard_Dashboard.pbix`: the four-page dashboard file (open in Power BI Desktop). Screenshots are in `figures/powerbi/`.
 
 **Relationships:** `fact_ratings[movieId]` → `dim_movies[movieId]`, `fact_ratings[userId]` → `dim_users[userId]`, `bridge_movie_genre[movieId]` → `dim_movies[movieId]` (cross-filter: both), `bridge_movie_genre[genre]` → `dim_genre[genre]`, `movie_tags[movieId]` → `dim_movies[movieId]`.
