@@ -72,7 +72,7 @@ Or open `notebooks/Movie_Wizard_Analysis.ipynb` and run all cells.
 
 A four-page Power BI dashboard (Dataset Overview, Popularity & Long Tail, Model Results, Movie Wizard Demo) is built on the star schema in `powerbi/data/`. See `powerbi/README.md`.
 
-Public view: [ADD POWER BI PUBLIC LINK HERE]
+Public view: the university Power BI tenant does not allow Publish to web, so the dashboard is shared as `powerbi/Movie_Wizard_Dashboard.pbix` (open it in Power BI Desktop). Screenshots of all four pages are in `figures/powerbi/`.
 
 ## Results
 
